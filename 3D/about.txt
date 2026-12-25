@@ -1,0 +1,37 @@
+ok it can work, so now im figuring how to make it work better.
+I realized my code sucks when I took the controler appart, and re-assembled it. annoyance ensuded.
+Openscad is pretty jank, but its the simplest avenue I know of.
+
+probably just stick to 45 degree x,y, and make E#2 button toggle rotate vs zoom.
+oh and we're going to try making a clear function to zero the encoders, delete all the objects, and reset all the variables. 
+oh and the is a fair number of colors in openscad. no idea if that integrates with a printer easily.
+'''
+viewer configs (simple) 45s might be better
+
+$vpr = [0, 0, 0];       // Looking along -Z (default view)
+$vpr = [90, 0, 0];      // Looking along -Y (Y comes toward viewer)
+$vpr = [0, 90, 0];      // Looking along -X (X comes toward viewer)
+$vpr = [0, 0, 90];      // Looking along -Z, but rotated clockwise (X is left)
+$vpr = [0, 90, 90];     // Looking along -X, rotated CW (Z is down)
+$vpr = [90, 0, 90];     // Looking along -Y, rotated CW (X is right)
+$vpr = [90, 90, 0];     // Looking diagonally between -X and -Y
+$vpr = [90, 90, 90];    // Looking along -X, Z is down
+
+$vpr = [-90, 0, 0];     // Looking along +Y (Y comes toward viewer)
+$vpr = [0, -90, 0];     // Looking along +X (X comes toward viewer)
+$vpr = [0, 0, -90];     // Looking along -Z, rotated counter-clockwise (X is right)
+$vpr = [0, -90, -90];   // Looking along +X, rotated CCW (Z is down)
+$vpr = [-90, 0, -90];   // Looking along +Y, rotated CCW (X is left)
+$vpr = [-90, -90, 0];   // Looking diagonally between +X and +Y
+$vpr = [-90, -90, -90]; // Looking along +X, Z is down
+
+$vpr = [0, -90, 90];    // Looking along +X, rotated CW (Z is down)
+$vpr = [90, 0, -90];    // Looking along -Y, rotated CCW (X is left)
+$vpr = [-90, 90, 0];    // Looking diagonally between -X and +Y
+$vpr = [90, -90, -90];  // Looking along +X, Z is down
+
+
+so thats a bunch of views. then there is $vpd, a depth type variable.
+well set vpd to something like what is drawn +N.
+
+'''
